@@ -9,3 +9,11 @@ id,title,artist,genre,mood,energy,tempo_bpm,valence,danceability,acousticness
 8,Night Drive Loop,Neon Echo,synthwave,moody,0.75,110,0.49,0.73,0.22
 9,Focus Flow,LoRoom,lofi,focused,0.40,80,0.59,0.60,0.78
 10,Rooftop Lights,Indigo Parade,indie pop,happy,0.76,124,0.81,0.82,0.35
+11,Golden Hour,Soul Collective,r&b,romantic,0.54,95,0.78,0.72,0.45
+12,Still Waters,Ivory Keys,classical,peaceful,0.15,52,0.62,0.22,0.96
+13,Block Talk,Urban Theory,hip-hop,confident,0.87,142,0.66,0.85,0.08
+14,Dirt Roads,Pine & Ember,country,nostalgic,0.30,86,0.58,0.44,0.82
+15,Drop Zone,Bass Horizon,edm,euphoric,0.96,128,0.80,0.94,0.04
+16,Shattered Glass,Iron Tide,metal,angry,0.95,170,0.28,0.35,0.06
+17,Island Breeze,Riddim Wave,reggae,uplifting,0.46,74,0.84,0.77,0.55
+18,Rainy Window,Delta Soul,blues,melancholic,0.33,65,0.35,0.41,0.74
