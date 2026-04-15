@@ -17,17 +17,29 @@ Replace this paragraph with your own summary of what your version does.
 
 ## How The System Works
 
-Explain your design in plain language.
+Real-world music platforms like Spotify and YouTube rely on two complementary ideas to figure out what you might want to hear next. The first is collaborative filtering — the platform looks at the listening habits of millions of users and finds people whose taste overlaps with yours, then surfaces songs they loved that you haven't heard yet. The second is content-based filtering — instead of relying on other people, the system analyzes the properties of the songs themselves, things like tempo, energy, mood, and genre, and finds songs that closely match the attributes of music you already enjoy.
 
-Some prompts to answer:
+This simulation focuses on content-based filtering because we are working with a small dataset of ten songs and no behavioral history — there are no play counts, skips, or likes to learn from. The recommender scores every song against what you told us you like: your preferred genre carries the most weight because it is the most stable part of your taste over time, followed by your preferred mood which captures the feeling you want right now, then energy level which is measured numerically and scored by how close the song's intensity is to your target, and finally whether you prefer acoustic or electronic sound as a fine-grain tie-breaker. Songs are then ranked from highest to lowest score and filtered so that only genuinely relevant results are returned.
 
-- What features does each `Song` use in your system
-  - For example: genre, mood, energy, tempo
-- What information does your `UserProfile` store
-- How does your `Recommender` compute a score for each song
-- How do you choose which songs to recommend
+### Song features this simulation uses
 
-You can include a simple diagram or bullet list if helpful.
+Each `Song` object carries ten fields. The following are actively used in scoring:
+
+- **genre** — the musical category of the song, such as pop, lofi, rock, or jazz. This is the strongest signal: a mismatch here heavily reduces the score.
+- **mood** — the emotional tone, such as happy, chill, intense, or focused. Reflects the context or activity the song suits.
+- **energy** — a number from 0.0 to 1.0 representing how intense or active the song feels. Scored by linear distance from the user's target energy level.
+- **acousticness** — a number from 0.0 to 1.0 indicating how acoustic versus electronic the song is. Matched against the user's acoustic preference.
+- **tempo_bpm** — beats per minute (60–152 in this dataset). Present in each song but not directly scored because the UserProfile has no target tempo field. It is correlated with energy and captured indirectly through that score.
+- **valence** and **danceability** — positivity and dancefloor suitability scores. Available in the dataset but not yet used in scoring; reserved for future improvements.
+
+### UserProfile fields this simulation uses
+
+The `UserProfile` stores four pieces of information about the listener:
+
+- **favorite_genre** — the genre the user most wants to hear, used as the primary filter.
+- **favorite_mood** — the emotional tone the user is looking for right now, used as the secondary filter.
+- **target_energy** — a number from 0.0 to 1.0 representing the intensity level the user wants. Used to score songs by how close their energy is to this value.
+- **likes_acoustic** — a true or false flag indicating whether the user prefers acoustic or electronic sound. Used as a fine-grain tie-breaker in the final score.
 
 ---
 
