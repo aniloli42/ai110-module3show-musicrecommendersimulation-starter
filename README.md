@@ -41,6 +41,60 @@ The `UserProfile` stores four pieces of information about the listener:
 - **target_energy** — a number from 0.0 to 1.0 representing the intensity level the user wants. Used to score songs by how close their energy is to this value.
 - **likes_acoustic** — a true or false flag indicating whether the user prefers acoustic or electronic sound. Used as a fine-grain tie-breaker in the final score.
 
+### Data Flow Diagram
+
+```mermaid
+flowchart TD
+    A["📋 User Preferences
+    ───────────────
+    genre: rock
+    mood: intense
+    energy: 0.9
+    likes_acoustic: false"]
+
+    B["🗂️ data/songs.csv
+    ───────────────
+    18 songs
+    load_songs()"]
+
+    A --> C
+    B --> C
+
+    C["🔁 Score Every Song
+    for song in catalog"]
+
+    C --> D["🎯 Apply Scoring Recipe
+    ───────────────────
+    +2.0  genre match?
+    +1.5  mood match?
+    +1.0  energy proximity
+    +0.5  acoustic match?
+    ───────────────────
+    max = 5.0 pts"]
+
+    D --> E{Score >= 0.5?}
+
+    E -->|No — discard| F["🗑️ Filtered Out
+    not relevant enough"]
+
+    E -->|Yes — keep| G["✅ Candidate Song
+    song + score"]
+
+    G --> H["📊 Sort by Score
+    highest first
+    tie-break: energy closeness"]
+
+    H --> I["🎨 Artist Diversity
+    one song per artist
+    fill slots if needed"]
+
+    I --> J["🏆 Top K Results
+    ──────────────────
+    song title
+    score out of 5.0
+    explanation text"]
+```
+
 ---
 
 ## Getting Started
