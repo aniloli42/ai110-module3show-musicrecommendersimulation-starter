@@ -36,9 +36,9 @@ class UserProfile:
 # ---------------------------------------------------------------------------
 # Scoring recipe (max 5.0 points)
 #
-#   +2.0  genre exact match          (strongest signal — 15 genres in catalog)
+#   +1.0  genre exact match          (was 2.0 — halved in weight-shift experiment)
 #   +1.5  mood exact match           (context signal — 14 moods in catalog)
-#   +1.0  energy proximity           (continuous: (1 - |diff|) × 1.0)
+#   +2.0  energy proximity           (continuous: (1 - |diff|) × 2.0 — doubled)
 #   +0.5  acoustic preference        (acousticness × 0.5  or  (1-acousticness) × 0.5)
 #
 # Minimum threshold to appear in results: 0.5 points
@@ -53,16 +53,16 @@ def score_song(user_prefs: Dict, song: Dict) -> Tuple[float, List[str]]:
     Scores a single song against a user preference dictionary.
 
     Algorithm recipe:
-      +2.0  genre exact match
+      +1.0  genre exact match
       +1.5  mood exact match
-      +1.0  energy proximity  — linear: (1 - |song.energy - user.energy|) × 1.0
+      +2.0  energy proximity  — linear: (1 - |song.energy - user.energy|) × 2.0
       +0.5  acoustic pref     — acousticness × 0.5  or  (1 - acousticness) × 0.5
 
     Returns:
         (score, reasons)
         score   — float in range 0.0 – 5.0
         reasons — list of strings describing each point contribution,
-                  e.g. ["genre match (+2.0)", "energy proximity (+0.87)"]
+                  e.g. ["genre match (+1.0)", "energy proximity (+0.87)"]
     """
     genre          = user_prefs.get("genre", "")
     mood           = user_prefs.get("mood", "")
@@ -72,18 +72,18 @@ def score_song(user_prefs: Dict, song: Dict) -> Tuple[float, List[str]]:
     points:  float      = 0.0
     reasons: List[str]  = []
 
-    # Rule 1 — Genre exact match (+2.0)
+    # Rule 1 — Genre exact match (+1.0)
     if song["genre"] == genre:
-        points += 2.0
-        reasons.append("genre match (+2.0)")
+        points += 1.0
+        reasons.append("genre match (+1.0)")
 
     # Rule 2 — Mood exact match (+1.5)
     if song["mood"] == mood:
         points += 1.5
         reasons.append("mood match (+1.5)")
 
-    # Rule 3 — Energy proximity, linear distance (up to +1.0)
-    energy_pts = round((1.0 - abs(song["energy"] - user_energy)) * 1.0, 2)
+    # Rule 3 — Energy proximity, linear distance (up to +2.0)
+    energy_pts = round((1.0 - abs(song["energy"] - user_energy)) * 2.0, 2)
     points += energy_pts
     reasons.append(f"energy proximity (+{energy_pts})")
 

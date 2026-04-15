@@ -145,9 +145,27 @@ You can add more tests in `tests/test_recommender.py`.
 
 ### Sample Output
 
-Default profile: `genre=pop | mood=happy | energy=0.7 | acoustic=no`
+**Default profile** — `genre=pop | mood=happy | energy=0.7 | acoustic=no`
 
-![Terminal output showing top 5 recommendations for the pop/happy profile](terminal.png)
+![Pop/happy profile — default CLI output](terminal.png)
+
+---
+
+**Standard profiles — High-Energy Pop, Chill Lofi, Deep Intense Rock**
+
+![Standard profiles run 1](Screenshot%202026-04-15%20at%2012.38.32%20AM.png)
+
+![Standard profiles run 2](Screenshot%202026-04-15%20at%2012.38.43%20AM.png)
+
+![Standard profiles run 3](Screenshot%202026-04-15%20at%2012.38.54%20AM.png)
+
+---
+
+**Adversarial / edge case profiles**
+
+![Edge case profiles run 1](Screenshot%202026-04-15%20at%2012.39.06%20AM.png)
+
+![Edge case profiles run 2](Screenshot%202026-04-15%20at%2012.39.16%20AM.png)
 
 ---
 
